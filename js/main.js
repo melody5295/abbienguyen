@@ -45,60 +45,48 @@ var siteIstotope = function () {
     $(this).addClass("active");
   });
 
-  $container
-    .imagesLoaded()
-    .progress(function () {
-      $container.isotope("layout");
-    })
-    .done(function () {
-      $(".gsap-reveal-img").each(function () {
-        var html = $(this).html();
-        $(this).html(
-          '<div class="reveal-wrap"><span class="cover"></span><div class="reveal-content">' +
-            html +
-            "</div></div>"
-        );
-      });
+  // Covers have a fixed size, so the grid does not wait for the photos.
+  // Each cover is revealed when it scrolls into view.
+  $(".gsap-reveal-img").each(function () {
+    $(this).wrapInner('<div class="reveal-content"></div>');
+    $(this).wrapInner('<div class="reveal-wrap"></div>');
+    $(this).find(".reveal-wrap").prepend('<span class="cover"></span>');
+  });
+  $container.isotope("layout");
 
-      var controller = new ScrollMagic.Controller();
+  var revealImage = function (el, delay) {
+    var cover = $(el).find(".cover"),
+      revealContent = $(el).find(".reveal-content"),
+      img = revealContent.find("img");
 
-      var revealImg = $(".gsap-reveal-img");
+    new TimelineMax({ delay: delay })
+      .to(cover, 0.45, { marginLeft: "0", ease: Expo.easeInOut })
+      .set(revealContent, { autoAlpha: 1 })
+      .fromTo(
+        img,
+        0.9,
+        { scale: 1.4 },
+        { scale: 1, ease: Expo.easeOut, clearProps: "transform" }
+      )
+      .to(cover, 0.5, { marginLeft: "102%", ease: Expo.easeInOut }, "-=0.9");
+  };
 
-      if (revealImg.length) {
-        var i = 0;
-        revealImg.each(function () {
-          var cover = $(this).find(".cover"),
-            revealContent = $(this).find(".reveal-content"),
-            img = $(this).find(".reveal-content img");
-
-          var tl2 = new TimelineMax();
-
-          setTimeout(function () {
-            tl2;
-            tl2.set(img, { scale: "2.0", autoAlpha: 1 }).to(cover, 1, {
-              marginLeft: "0",
-              ease: Expo.easeInOut,
-              onComplete() {
-                tl2.set(revealContent, { autoAlpha: 1 });
-                tl2.to(cover, 1, { marginLeft: "102%", ease: Expo.easeInOut });
-                tl2.to(img, 2, { scale: "1.0", ease: Expo.easeOut }, "-=1.5");
-              },
-            });
-          }, i * 700);
-
-          var scene = new ScrollMagic.Scene({
-            triggerElement: this,
-            duration: "0%",
-            reverse: false,
-            offset: "-300%",
-          })
-            .setTween(tl2)
-            .addTo(controller);
-
-          i++;
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries
+        .filter(function (entry) {
+          return entry.isIntersecting;
+        })
+        .forEach(function (entry, i) {
+          observer.unobserve(entry.target);
+          revealImage(entry.target, i * 0.08);
         });
-      }
-    });
+    },
+    { rootMargin: "0px 0px -5% 0px" }
+  );
+  $(".gsap-reveal-img").each(function () {
+    observer.observe(this);
+  });
 
   $(".js-filter").on("click", function (e) {
     e.preventDefault();

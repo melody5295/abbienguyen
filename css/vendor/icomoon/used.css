@@ -1,0 +1,42 @@
+/* Only the icons index.html uses. The full set stays in style.css. */
+@font-face {
+  font-family: 'icomoon';
+  src: url('fonts/icomoon-used.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-close:before {
+  content: "\f00d";
+}
+
+.icon-close2:before {
+  content: "\e5cd";
+}
+
+.icon-photo2:before {
+  content: "\e410";
+}
+
+.icon-keyboard_arrow_left:before {
+  content: "\e314";
+}
+
+.icon-keyboard_arrow_right:before {
+  content: "\e315";
+}

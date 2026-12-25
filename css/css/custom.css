@@ -268,3 +268,18 @@ body .booksy-widget-container-default .booksy-widget-button {
 .open .accordions__icon {
   transform: rotate(225deg);
 }
+
+/* Hero photo: WebP, smaller file on phones */
+.hero-photo {
+  background-image: url("../../images/web/hero.webp");
+}
+@media (max-width: 600px) {
+  .hero-photo {
+    background-image: url("../../images/web/hero-phone.webp");
+  }
+}
+
+/* The text reveal slides a cover out to the right: keep it from widening the page */
+.unslate_co--site-wrap {
+  overflow-x: clip;
+}
